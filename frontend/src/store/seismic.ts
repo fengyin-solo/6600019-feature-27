@@ -10,11 +10,18 @@ export const useSeismicStore = defineStore('seismic', () => {
   const ltaWindow = ref(10.0)
   const threshold = ref(3.5)
   const isLoading = ref(false)
+  const eventSearchKeyword = ref('')
   const events = ref<SeismicEvent[]>([
     { id: '1', magnitude: 4.2, depth: 12.5, originTime: '2025-01-15T08:23:41Z', location: '四川雅安' },
     { id: '2', magnitude: 3.8, depth: 8.3, originTime: '2025-01-14T14:12:05Z', location: '云南大理' },
     { id: '3', magnitude: 5.1, depth: 25.0, originTime: '2025-01-13T02:45:33Z', location: '台湾花莲' },
   ])
+
+  const filteredEvents = computed(() => {
+    const keyword = eventSearchKeyword.value.trim()
+    if (!keyword) return events.value
+    return events.value.filter(e => e.location.includes(keyword))
+  })
 
   const stations = ref<Station[]>([
     { id: 'STA01', name: 'BJI', latitude: 39.9, longitude: 116.4, elevation: 45 },
@@ -133,7 +140,7 @@ export const useSeismicStore = defineStore('seismic', () => {
 
   return {
     waveform, picks, selectedStation, staWindow, ltaWindow, threshold,
-    isLoading, events, stations,
+    isLoading, eventSearchKeyword, events, filteredEvents, stations,
     loadMockData, staLtaPicking, uploadAndAnalyze, generateMockWaveform
   }
 })

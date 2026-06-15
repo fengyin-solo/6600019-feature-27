@@ -59,10 +59,17 @@
       <!-- Events -->
       <div class="bg-gray-800 rounded-xl p-3">
         <h3 class="text-cyan-300 font-bold text-sm mb-2">地震事件目录</h3>
-        <div v-for="e in store.events" :key="e.id" class="bg-gray-700 rounded p-2 mb-1 text-xs">
+        <input
+          v-model="store.eventSearchKeyword"
+          type="text"
+          placeholder="按地点搜索..."
+          class="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-xs mb-2 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+        />
+        <div v-for="e in store.filteredEvents" :key="e.id" class="bg-gray-700 rounded p-2 mb-1 text-xs">
           M{{ e.magnitude }} {{ e.location }}
           <div class="text-gray-500">深度 {{ e.depth }}km | {{ e.originTime.slice(0, 16) }}</div>
         </div>
+        <div v-if="!store.filteredEvents.length" class="text-gray-600 text-xs">未找到匹配的地震事件</div>
       </div>
     </div>
 
